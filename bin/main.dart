@@ -3,6 +3,10 @@ import '../lib/gerenciador.dart';
 import '../lib/movimentacao.dart';
 
 void main() async {
+    print('=======================================');
+  print('   💰 Bem-vindo ao FINCONTROL! 💰');
+  print('   Seu gerenciador financeiro pessoal');
+  print('=======================================');
   final gerenciador = GerenciadorFinanceiro();
 
   while (true) {
