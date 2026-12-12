@@ -1,0 +1,14 @@
+{
+  "roots": [
+    "fincontrol"
+  ],
+  "packages": [
+    {
+      "name": "fincontrol",
+      "version": "1.0.0",
+      "dependencies": [],
+      "devDependencies": []
+    }
+  ],
+  "configVersion": 1
+}
