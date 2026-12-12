@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinControl</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f5f9;margin:0;padding:16px}
+.card{background:#fff;max-width:500px;margin:auto;padding:20px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+h1{text-align:center;color:#0f766e}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.row{display:flex;gap:8px}
+button{flex:1;padding:12px;border:0;border-radius:10px;color:#fff;font-weight:bold;cursor:pointer}
+.receita{background:#16a34a}.despesa{background:#dc2626}
+.item{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}
+.resumo{display:flex;justify-content:space-between;background:#f8fafc;padding:12px;border-radius:10px;margin-top:12px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>💰 FinControl</h1>
+<input id="desc" placeholder="Descrição ex: Salário">
+<input id="valor" type="number" placeholder="Valor ex: 5000">
+<input id="cat" placeholder="Categoria ex: Trabalho">
+<div class="row">
+<button class="receita" onclick="add('receita')">+ Receita</button>
+<button class="despesa" onclick="add('despesa')">- Despesa</button>
+</div>
+<div class="resumo"><span>Receitas: <span id="r">R$ 0,00</span></span><span>Despesas: <span id="d">R$ 0,00</span></span></div>
+<div class="resumo"><span>Saldo: <span id="s">R$ 0,00</span></span></div>
+<h3>Movimentações</h3>
+<div id="lista"></div>
+</div>
+<script>
+let lista=[];
+function add(tipo){
+let desc=document.getElementById('desc').value;
+let valor=parseFloat(document.getElementById('valor').value);
+let cat=document.getElementById('cat').value;
+if(!desc||!valor||!cat){alert('Preencha tudo!');return}
+lista.push({desc,valor,cat,tipo});
+render();
+document.getElementById('desc').value='';
+document.getElementById('valor').value='';
+document.getElementById('cat').value='';
+}
+function render(){
+let r=0,d=0,html='';
+lista.forEach((m,i)=>{
+if(m.tipo=='receita')r+=m.valor;else d+=m.valor;
+html+=`<div class="item"><span>${m.desc} - ${m.cat}</span><b style="color:${m.tipo=='receita'?'green':'red'}">${m.tipo=='receita'?'+':'-'} R$ ${m.valor.toFixed(2)}</b></div>`;
+});
+document.getElementById('lista').innerHTML=html||'Nenhuma movimentação ainda.';
+document.getElementById('r').innerText='R$ '+r.toFixed(2);
+document.getElementById('d').innerText='R$ '+d.toFixed(2);
+document.getElementById('s').innerText='R$ '+(r-d).toFixed(2);
+}
+render();
+</script>
+</body>
+</html>
